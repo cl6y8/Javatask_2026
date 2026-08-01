@@ -1,0 +1,104 @@
+import java.util.Scanner;
+
+public class Seat_1111 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("좌석 크기 : ");
+        int n = scanner.nextInt();
+
+        char[][] seats = new char[n][n];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i == 0) {
+                    seats[i][j] = 'R';
+                } else {
+                    seats[i][j] = 'O';
+                }
+            }
+        }
+
+        System.out.println("=== 극장 좌석 예약 시스템 ===");
+        int emptyCount = 0;
+        int reservedCount = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.print("[" + seats[i][j] + "]");
+                if (seats[i][j] == 'X') {
+                    reservedCount++;
+                } else {
+                    emptyCount++;
+                }
+            }
+            System.out.println();
+        }
+        System.out.println("빈 자리 : " + emptyCount + "개 | 예약된 자리 : " + reservedCount + "개");
+        System.out.println();
+
+        while (true) {
+            System.out.print("1.예약 2.취소 3.현황 4.종료 : ");
+            int menu = scanner.nextInt();
+
+            if (menu == 1) {
+                System.out.print("예약할 행 번호 : ");
+                int row = scanner.nextInt();
+                System.out.print("예약할 열 번호 : ");
+                int col = scanner.nextInt();
+
+                int rIndex = row - 1;
+                int cIndex = col - 1;
+
+                if (seats[rIndex][cIndex] == 'X') {
+                    System.out.println("[오류] 이미 예약된 좌석입니다.");
+                } else {
+                    seats[rIndex][cIndex] = 'X';
+                    System.out.println(row + "행 " + col + "열 좌석 예약 완료!");
+                }
+                System.out.println();
+
+            } else if (menu == 2) {
+                System.out.print("취소할 행 번호 : ");
+                int row = scanner.nextInt();
+                System.out.print("취소할 열 번호 : ");
+                int col = scanner.nextInt();
+
+                int rIndex = row - 1;
+                int cIndex = col - 1;
+
+                if (rIndex == 0) {
+                    seats[rIndex][cIndex] = 'R';
+                } else {
+                    seats[rIndex][cIndex] = 'O';
+                }
+                System.out.println(row + "행 " + col + "열 좌석 취소 완료!");
+                System.out.println();
+
+            } else if (menu == 3) {
+                emptyCount = 0;
+                reservedCount = 0;
+
+                System.out.println("=== 극장 좌석 예약 시스템 ===");
+                for (int i = 0; i < n; i++) {
+                    for (int j = 0; j < n; j++) {
+                        System.out.print("[" + seats[i][j] + "]");
+                        if (seats[i][j] == 'X') {
+                            reservedCount++;
+                        } else {
+                            emptyCount++;
+                        }
+                    }
+                    System.out.println();
+                }
+                System.out.println("빈 자리 : " + emptyCount + "개 | 예약된 자리 : " + reservedCount + "개");
+                System.out.println();
+
+            } else if (menu == 4) {
+                System.out.println("프로그램을 종료합니다.");
+                break;
+            }
+        }
+
+        scanner.close();
+    }
+}
