@@ -1,0 +1,92 @@
+import java.util.Scanner;
+
+public class GoStone_1111 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("바둑판 크기 : ");
+        int n = scanner.nextInt();
+
+        String[][] board = new String[n][n];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                board[i][j] = ".";
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
+        }
+        System.out.println();
+
+        while (true) {
+            System.out.print("1.백돌 2.흑돌 3.현황 4.종료 : ");
+            int menu = scanner.nextInt();
+
+            if (menu == 1) {
+                System.out.print("백돌 놓을 행 번호 : ");
+                int row = scanner.nextInt();
+                System.out.print("백돌 놓을 열 번호 : ");
+                int col = scanner.nextInt();
+
+                int rIndex = row - 1;
+                int cIndex = col - 1;
+
+                // String 비교는 .equals() 사용 (!board[...].equals("."))
+                if (!board[rIndex][cIndex].equals(".")) {
+                    System.out.println("[오류] 이미 돌이 놓인 자리입니다.");
+                } else {
+                    board[rIndex][cIndex] = "W";
+                    System.out.println(row + "행 " + col + "열에 백돌(W) 배치 완료!");
+                }
+                System.out.println();
+
+            } else if (menu == 2) {
+                System.out.print("흑돌 놓을 행 번호 : ");
+                int row = scanner.nextInt();
+                System.out.print("흑돌 놓을 열 번호 : ");
+                int col = scanner.nextInt();
+
+                int rIndex = row - 1;
+                int cIndex = col - 1;
+
+                if (!board[rIndex][cIndex].equals(".")) {
+                    System.out.println("[오류] 이미 돌이 놓인 자리입니다.");
+                } else {
+                    board[rIndex][cIndex] = "B";
+                    System.out.println(row + "행 " + col + "열에 흑돌(B) 배치 완료!");
+                }
+                System.out.println();
+
+            } else if (menu == 3) {
+                int whiteCount = 0;
+                int blackCount = 0;
+
+                for (int i = 0; i < n; i++) {
+                    for (int j = 0; j < n; j++) {
+                        System.out.print(board[i][j] + " ");
+                        if (board[i][j].equals("W")) {
+                            whiteCount++;
+                        } else if (board[i][j].equals("B")) {
+                            blackCount++;
+                        }
+                    }
+                    System.out.println();
+                }
+                System.out.println();
+                System.out.println("백돌 : " + whiteCount + "개  흑돌 : " + blackCount + "개");
+                System.out.println();
+
+            } else if (menu == 4) {
+                System.out.println("프로그램을 종료합니다.");
+                break;
+            }
+        }
+
+        scanner.close();
+    }
+}
