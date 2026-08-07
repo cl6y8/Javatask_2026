@@ -1,0 +1,62 @@
+import java.util.Scanner;
+
+class Product {
+    private String category;
+    private String name;
+    private int stock;
+    private int price;
+
+    public Product(String category, String name, int stock, int price) {
+        this.category = category;
+        this.name = name;
+        this.stock = stock;
+        this.price = price;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public void printInfo() {
+        System.out.println(category + "\t" + name + "\t" + stock + "\t" + price);
+    }
+}
+
+public class ProductTest_1111 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Product[] products = new Product[5];
+
+        for (int i = 0; i < 5; i++) {
+            System.out.print("상품" + (i + 1) + " 구분 : ");
+            String category = scanner.nextLine();
+
+            System.out.print("상품" + (i + 1) + " 상품명 : ");
+            String name = scanner.nextLine();
+
+            System.out.print("상품" + (i + 1) + " 재고량 : ");
+            int stock = scanner.nextInt();
+
+            System.out.print("상품" + (i + 1) + " 단가 : ");
+            int price = scanner.nextInt();
+            scanner.nextLine();
+
+            products[i] = new Product(category, name, stock, price);
+        }
+
+        System.out.println();
+        System.out.println("구분\t상품명\t재고량\t단가");
+
+        int totalStock = 0;
+
+        for (int i = 0; i < 5; i++) {
+            products[i].printInfo();
+            totalStock += products[i].getStock();
+        }
+
+        System.out.println("----------------------------------------");
+        System.out.println("상품의 총 재고량 : " + totalStock);
+
+        scanner.close();
+    }
+}
