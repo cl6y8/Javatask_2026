@@ -1,0 +1,52 @@
+//1111 오재인
+package Calc_1111;
+
+abstract class Operation{
+    private String name;
+    private String symbol;
+
+    public Operation(String name,String symbol){
+        this.name=name;
+        this.symbol=symbol;
+    }
+    abstract int calculate(int a,int b);
+    public void printResult(int a,int b){
+        System.out.println("연산 : "+name);
+        System.out.println("결과 : "+a+" "+symbol+" "+b+" = "+calculate(a,b));
+    }
+}
+
+class Add extends Operation {
+    public Add() {
+        super("덧셈", "+");
+    }
+
+    @Override
+    int calculate(int a, int b) {
+        return a+b;
+    }
+}
+class Multipy extends Operation{
+    public Multipy() {
+        super("곱셈", "*");
+    }
+
+    @Override
+    int calculate(int a, int b) {
+        return a*b;
+    }
+}
+public class Main {
+   public static void main(String[] args) {
+       Add add=new Add();
+       Multipy multipy=new Multipy();
+
+       add.printResult(7,3);
+       System.out.println();
+       multipy.printResult(7,3);
+       System.out.println();
+       add.printResult(15,28);
+       System.out.println();
+       multipy.printResult(12,5);
+    }
+}
